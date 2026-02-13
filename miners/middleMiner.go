@@ -40,25 +40,26 @@ func NewMiddleMiner() *MiddleMiner {
 	}
 }
 
-func mineMiddle(ctx context.Context, wg *sync.WaitGroup, Ch chan int, miner MiddleMiner) {
+func mineMiddle(ctx context.Context, wg *sync.WaitGroup, Ch chan int, miner *MiddleMiner) {
 	defer wg.Done()
-	MiddleMiners[miner.ID] = miner
-	for i := 1; i <= miner.Energy; i++ {
+	MiddleMiners[miner.ID] = *miner
+	for i := 1; i <= miner.Energy; miner.Energy-- {
 		select {
 		case <-ctx.Done():
 			return
 		default:
 			Ch <- miner.CoalPerMine
+			MiddleMiners[miner.ID] = *miner
 			time.Sleep(time.Duration(miner.SleepTime) * time.Second)
 		}
 	}
 	finishedTime := time.Now()
 	miner.Finished = true
 	miner.FinishedAt = &finishedTime
-	MiddleMiners[miner.ID] = miner
+	MiddleMiners[miner.ID] = *miner
 }
 
-func (m MiddleMiner) Run(ctx context.Context) <-chan int {
+func (m *MiddleMiner) Run(ctx context.Context) <-chan int {
 	coalCh := make(chan int)
 	wg := &sync.WaitGroup{}
 	wg.Add(1)
@@ -68,4 +69,8 @@ func (m MiddleMiner) Run(ctx context.Context) <-chan int {
 		close(coalCh)
 	}()
 	return coalCh
+}
+
+func (m *MiddleMiner) Info() MiddleMiner {
+	return *m
 }
