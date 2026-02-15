@@ -1,10 +1,8 @@
 package company
 
 import (
+	"coalMine/equipment"
 	"coalMine/miners"
-	"fmt"
-	"log"
-	"sync"
 	"time"
 )
 
@@ -23,6 +21,7 @@ type Price struct {
 }
 
 var GameEnded = false
+var Equipment = equipment.NewEquipment()
 
 func StartGame() {
 	go func() {
@@ -31,17 +30,6 @@ func StartGame() {
 			time.Sleep(1 * time.Second)
 		}
 	}()
-	wg := &sync.WaitGroup{}
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
-		if err := miners.Run(3); err != nil {
-			log.Println(err)
-		}
-	}()
-	wg.Wait()
-	for !GameEnded {
-	}
 }
 
 func EndGame() {

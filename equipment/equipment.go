@@ -1,7 +1,6 @@
 package equipment
 
 import (
-	"coalMine/company"
 	"coalMine/miners"
 )
 
