@@ -1,6 +1,9 @@
 package equipment
 
-import "coalMine/company"
+import (
+	"coalMine/company"
+	"coalMine/miners"
+)
 
 type Equipment struct {
 	Pick    bool
@@ -17,27 +20,27 @@ func NewEquipment() *Equipment {
 }
 
 func (e *Equipment) BuyPick() bool {
-	if e.Pick != true && company.Coal.Load() >= 3000 {
+	if e.Pick != true && miners.Coal.Load() >= 3000 {
 		e.Pick = true
-		company.Coal.Add(-3000)
+		miners.Coal.Add(-3000)
 		return true
 	} else {
 		return false
 	}
 }
 func (e *Equipment) BuyVent() bool {
-	if e.Vent != true && company.Coal.Load() >= 15000 {
+	if e.Vent != true && miners.Coal.Load() >= 15000 {
 		e.Vent = true
-		company.Coal.Add(-15000)
+		miners.Coal.Add(-15000)
 		return true
 	} else {
 		return false
 	}
 }
 func (e *Equipment) BuyTrolley() bool {
-	if e.Trolley != true && company.Coal.Load() >= 50000 {
+	if e.Trolley != true && miners.Coal.Load() >= 50000 {
 		e.Trolley = true
-		company.Coal.Add(-50000)
+		miners.Coal.Add(-50000)
 		return true
 	} else {
 		return false

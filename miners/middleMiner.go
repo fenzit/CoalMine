@@ -71,6 +71,14 @@ func (m *MiddleMiner) Run(ctx context.Context) <-chan int {
 	return coalCh
 }
 
-func (m *MiddleMiner) Info() MiddleMiner {
-	return *m
+func (m *MiddleMiner) Info() MinerInfo {
+	return MinerInfo{
+		ID:         m.ID,
+		Class:      m.Class,
+		Energy:     m.Energy,
+		Price:      m.Price,
+		Finished:   m.Finished,
+		HiredAt:    m.HiredAt,
+		FinishedAt: m.FinishedAt,
+	}
 }
